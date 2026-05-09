@@ -16,9 +16,51 @@ A versatile CLI tool for unified access to multiple storage sources (S3, local f
 
 ## Installation
 
+### From Source
+
+Prerequisites: Go 1.24 or later
+
 ```bash
+git clone https://github.com/TokiTori/anyway.git
+cd anyway
 go build -o anyway
 ./anyway --help
+```
+
+### From GitHub Releases
+
+Download pre-built binaries from [GitHub Releases](https://github.com/TokiTori/anyway/releases):
+
+```bash
+# Replace VERSION with the actual release version (e.g., v0.1.0)
+VERSION=v0.1.0
+
+# Linux
+wget https://github.com/TokiTori/anyway/releases/download/${VERSION}/anyway-linux-amd64
+chmod +x anyway-linux-amd64
+./anyway-linux-amd64 --help
+
+# macOS
+wget https://github.com/TokiTori/anyway/releases/download/${VERSION}/anyway-darwin-amd64
+chmod +x anyway-darwin-amd64
+./anyway-darwin-amd64 --help
+
+# Windows
+# Download: anyway.exe from GitHub Releases page
+# Or use PowerShell: 
+# Invoke-WebRequest -URI "https://github.com/TokiTori/anyway/releases/download/${VERSION}/anyway.exe" -OutFile "anyway.exe"
+```
+
+### Add to PATH
+
+Move the binary to a location in your PATH for easy access:
+
+```bash
+# Linux/macOS
+sudo mv anyway /usr/local/bin/
+
+# Verify installation
+anyway --help
 ```
 
 ## Configuration

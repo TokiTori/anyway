@@ -13,7 +13,10 @@ var rootCmd = &cobra.Command{
 	},
 }
 
-func Execute() { rootCmd.Execute() }
+func Execute(version string) {
+	rootCmd.Version = version
+	rootCmd.Execute()
+}
 
 func init() {
 	rootCmd.PersistentFlags().String("config", "config.yaml", "path to config file")
