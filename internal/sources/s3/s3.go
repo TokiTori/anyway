@@ -130,7 +130,11 @@ func parsePath(path string) (bucket, prefix string) {
 		}
 	} else {
 		paths := strings.SplitN(path, "/", 2)
-		bucket, prefix = paths[0], paths[1]
+		if len(paths) >= 2 {
+			bucket, prefix = paths[0], paths[1]
+		} else {
+			bucket, prefix = paths[0], ""
+		}
 	}
 	return bucket, prefix
 }

@@ -1,7 +1,6 @@
 package config
 
 import (
-	"flag"
 	"log"
 	"os"
 	"path/filepath"
@@ -36,11 +35,9 @@ func readConfig(path string) (Config, error) {
 }
 
 func getConfigPath() string {
-	// Check CLI flag or env var (already handled by Cobra)
-	configFlag := flag.String("config", "", "path to config file")
-	flag.Parse()
-	if *configFlag != "" {
-		return *configFlag
+	// Current directory (default)
+	if _, err := os.Stat("config.yaml"); err == nil {
+		return "config.yaml"
 	}
 
 	// Home directory
@@ -49,11 +46,6 @@ func getConfigPath() string {
 		if _, err := os.Stat(path); err == nil {
 			return path
 		}
-	}
-
-	// Current directory
-	if _, err := os.Stat("config.yaml"); err == nil {
-		return "config.yaml"
 	}
 
 	// System config

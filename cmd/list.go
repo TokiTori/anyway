@@ -12,7 +12,15 @@ import (
 var listCmd = &cobra.Command{
 	Use:   "list [sourceName:/path]",
 	Short: "List entries",
+	Args:  cobra.ExactArgs(1),
 	RunE:  listCommand,
+	ValidArgsFunction: func(cmd *cobra.Command, args []string, toComplete string) ([]string, cobra.ShellCompDirective) {
+		comp := completion(cmd.Context(), toComplete)
+		if comp == nil {
+			return nil, cobra.ShellCompDirectiveNoFileComp
+		}
+		return comp, cobra.ShellCompDirectiveNoSpace
+	},
 }
 
 func init() {
